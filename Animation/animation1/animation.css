@@ -1,0 +1,67 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #141414;
+}
+.loader{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vh;
+    height: 100vh;
+    gap: 10px;
+}
+.loader span{
+    width: 2px;
+    height: 50px;
+    background: #4c86f9;
+    animation: scale 0.9s 
+    ease-in-out infinite;
+}
+.loader span:nth-child(2){
+    background: #49a84c;
+    animation-delay: .9s;
+}
+.loader span:nth-child(3){
+    background: #B415FF;
+    animation-delay: .8s;
+}
+.loader span:nth-child(4){
+    background: #DF8908;
+    animation-delay: .7s;
+}
+.loader span:nth-child(5){
+    background: #4c86f9;
+    animation-delay: .6s;
+}
+.loader span:nth-child(6){
+    background: #49a84c;
+    animation-delay: .5s;
+}
+.loader span:nth-child(7){
+    background: #DF8908;
+    animation-delay: .4s;
+}
+.loader span:nth-child(8){
+    background: #49a84c;
+    animation-delay: .3s;
+}
+
+@keyframes scale{
+    0%,70%, 100%{
+        transform: scaleY(.05);
+    }
+    20%{
+        transform: scaleY(1);
+    }
+}
+
+

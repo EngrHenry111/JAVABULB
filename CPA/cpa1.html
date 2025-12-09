@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html b:version='2' xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Offers</title>
+  <meta name="description" content="Get exclusive network offers from MTN, Airtel, Glo, 9Mobile. Verify your network and claim your reward now!"/>
+  <b:include data='blog' name='all-head-content'/>
+  
+  <style>
+    body { margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#1e3c72; color:white; }
+    a { color:#ffcc00; text-decoration:none; }
+    header { background:#0a1a3a; padding:15px 20px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.3); }
+    header h1 { margin:0; font-size:24px; font-weight:700; }
+    nav { margin-top:10px; }
+    nav a { margin:0 10px; font-weight:600; }
+    
+    footer { background:#0a1a3a; padding:15px 20px; text-align:center; margin-top:30px; font-size:14px; color:#aaa; }
+
+    .container { background:#0a1a3a; width:100%; max-width:420px; border-radius:20px; box-shadow:4px 4px 4px white; padding:35px 30px; text-align:center; position:relative; overflow:hidden; border:2px solid #2a5298; margin:50px auto; }
+
+    h2,h3,h4 { margin-bottom:15px; }
+
+    .networks { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:25px 0; }
+    .network-btn { background:#1a2d5a; border:2px solid #2a5298; padding:20px 15px; color:white; border-radius:15px; font-size:16px; font-weight:600; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; transition:all 0.3s ease; }
+    .network-btn:hover { transform:translateY(-3px); box-shadow:0 8px 15px rgba(0,0,0,0.2); }
+    .network-btn.active { border-color:rgb(250, 164, 4); transform:translateY(-3px); box-shadow:0 8px 15px rgba(255,204,0,0.3); }
+
+    .network-icon { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:20px; }
+    .mtn-icon { background:rgb(255, 115, 0); color: white; border: solid 2px white;}
+    .airtel-icon { background:#e60000; color:white; border: solid 2px white;}
+    .glo-icon { background:#00421d; color:white; border: solid 2px white;}
+    .mobile9-icon { background:#141414; color:white; border: solid 2px white;}
+
+    .verification-container { display:none; }
+
+    .loading-spinner { width:60px; height:60px; border:5px solid rgba(255,255,255,0.3); border-radius:50%; border-top-color:#ffcc00; margin:20px auto; animation: spin 1s linear infinite; }
+
+    @keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+
+    .verification-steps { text-align:left; margin:25px 0; }
+    .step { padding:12px 15px; margin:10px 0; background:rgba(255,255,255,0.1); border-radius:10px; display:flex; align-items:center; gap:10px; transition:all 0.3s ease; }
+    .step.active { background:rgba(255,204,0,0.2); border-left:3px solid #ffcc00; }
+    .step.completed { background:rgba(0,184,148,0.2); border-left:3px solid #00b894; }
+
+    .redirect-notice { margin-top:20px; font-size:14px; color:#aaa; }
+    #countdown { margin-top:10px; font-size:14px; color:#ffcc00; text-align:center; }
+    
+    @media(max-width:480px){ .container{margin:30px 15px; padding:25px 20px;} }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Network Offers</h1>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/p/blog.html">Blog</a> |
+      <a href="/p/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container" id="networkSelectionPage">
+    <h2>Select Your Network</h2>
+    <div class="networks">
+      <button class="network-btn" data-network="mtn"><div class="network-icon mtn-icon">M</div>MTN</button>
+      <button class="network-btn" data-network="airtel"><div class="network-icon airtel-icon">A</div>Airtel</button>
+      <button class="network-btn" data-network="glo"><div class="network-icon glo-icon">G</div>Glo</button>
+      <button class="network-btn" data-network="9mobile"><div class="network-icon mobile9-icon">9</div>9Mobile</button>
+    </div>
+  </div>
+
+  <div class="container verification-container" id="verificationPage">
+    <h2>Verifying Your Connection...</h2>
+    <p>Please wait while we verify your details</p>
+    <div class="loading-spinner"></div>
+    <div class="verification-steps">
+      <div class="step" id="step1"><span class="step-icon">⏳</span> Verifying Network Carrier</div>
+      <div class="step" id="step2"><span class="step-icon">⏳</span> Checking Country</div>
+      <div class="step" id="step3"><span class="step-icon">⏳</span> Checking IP Address</div>
+    </div>
+    <div class="redirect-notice">You will be redirected automatically once verification is complete</div>
+    <p id="countdown"></p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025. All Rights Reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.querySelectorAll('.network-btn').forEach(btn => {
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.network-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        setTimeout(()=>{ 
+          document.getElementById('networkSelectionPage').style.display='none';
+          document.getElementById('verificationPage').style.display='block';
+          startVerification();
+        },500);
+      });
+    });
+
+    function startVerification() {
+      let currentStep=0;
+      const steps=document.querySelectorAll('.step');
+      const totalSteps=steps.length;
+      const countdownEl=document.getElementById('countdown');
+      let redirectSeconds=3;
+
+      function updateStep() {
+        if(currentStep>0){
+          steps[currentStep-1].classList.remove('active');
+          steps[currentStep-1].classList.add('completed');
+          steps[currentStep-1].querySelector('.step-icon').textContent='✅';
+        }
+        if(currentStep<totalSteps) steps[currentStep].classList.add('active');
+        currentStep++;
+        if(currentStep>=totalSteps){
+          const countdownInterval=setInterval(()=>{
+            countdownEl.textContent=`Redirecting in ${redirectSeconds}...`;
+            redirectSeconds--;
+            if(redirectSeconds<0){ clearInterval(countdownInterval); window.location.href='https://qvxprml.one/cl/4ef79e8c6bc7e7db'; }
+          },1000);
+        }
+      }
+      setInterval(updateStep,1500);
+    }
+  </script>
+</body>
+</html>

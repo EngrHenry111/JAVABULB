@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Order Queue</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    textarea { width: 100%; height: 60px; margin: 5px 0; }
+    button { padding: 10px 20px; font-size: 16px; }
+    
+    pre { background: #f4f4f4; padding: 10px; border: 1px solid #ccc; }
+
+  </style>
+</head>
+<body>
+  <h2>Restaurant Priority Order System</h2>
+
+  <label>Customer IDs (comma-separated):</label>
+  <textarea id="idsInput">101, 102, 103, 104, 105, 106, 107</textarea>
+
+  <label>Statuses (comma-separated, same order):</label>
+  <textarea id="statusesInput">VIP, regular, VIP, staff, staff, VIP, regular</textarea>
+
+  <button onclick="processOrders()">Process Orders</button>
+
+  <h3>Result:</h3>
+  <pre id="output"></pre>
+
+  <script>
+    function advancedPrioritizedQueue(customerIds, statuses) {
+      const priorityOrder = ['vip', 'staff', 'regular'];
+      const priorityMap = {};
+      const queues = {};
+
+      priorityOrder.forEach((status, index) => {
+        priorityMap[status] = index;
+        queues[status] = [];
+      });
+
+      for (let i = 0; i < customerIds.length; i++) {
+        const status = statuses[i].toLowerCase();
+        if (queues.hasOwnProperty(status)) {
+          queues[status].push(customerIds[i]);
+        }
+      }
+
+      const result = [];
+
+      while (Object.values(queues).some(queue => queue.length > 0)) {
+        for (let i = 0; i < priorityOrder.length; i++) {
+          const currentStatus = priorityOrder[i];
+          const nextStatus = priorityOrder[i + 1];
+
+          let count = 0;
+          while (queues[currentStatus].length > 0 && count < 3) {
+            result.push(queues[currentStatus].shift());
+            count++;
+          }
+
+          if (nextStatus && queues[nextStatus].length > 0) {
+            result.push(queues[nextStatus].shift());
+          }
+        }
+      }
+
+      return result;
+    }
+
+    function processOrders() {
+      const idsInput = document.getElementById('idsInput').value.split(',').map(x => parseInt(x.trim()));
+      const statusesInput = document.getElementById('statusesInput').value.split(',').map(x => x.trim());
+
+      const output = advancedPrioritizedQueue(idsInput, statusesInput);
+      document.getElementById('output').textContent = JSON.stringify(output, null, 2);
+    }
+  </script>
+</body>
+</html>

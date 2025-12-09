@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Offer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #0a1a3a;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #2a5298;
+        }
+
+        h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .networks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .network-btn {
+            background: #1a2d5a;
+            border: 2px solid #2a5298;
+            padding: 20px 15px;
+            color: white;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .network-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .network-btn.active {
+            border-color: #ffcc00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 204, 0, 0.3);
+        }
+
+        .network-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .mtn-icon {
+            background: #ffcc00;
+            color: #000;
+        }
+
+        .airtel-icon {
+            background: #e60000;
+            color: white;
+        }
+
+        .glo-icon {
+            background: #008037;
+            color: white;
+        }
+
+        .mobile9-icon {
+            background: #006c3f;
+            color: white;
+        }
+
+        .verification-container {
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffcc00;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .verification-steps {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .step {
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: rgba(255, 204, 0, 0.2);
+            border-left: 3px solid #ffcc00;
+        }
+
+        .step.completed {
+            background: rgba(0, 184, 148, 0.2);
+            border-left: 3px solid #00b894;
+        }
+
+        .step-icon {
+            font-size: 18px;
+        }
+
+        .step-text {
+            flex: 1;
+        }
+
+        .redirect-notice {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Network Selection -->
+    <div class="container" id="networkSelectionPage">
+        <h1>Select Your Network</h1>
+        <div class="networks">
+            <button class="network-btn" data-network="mtn">
+                <div class="network-icon mtn-icon">M</div>
+                <span>MTN</span>
+            </button>
+            <button class="network-btn" data-network="airtel">
+                <div class="network-icon airtel-icon">A</div>
+                <span>Airtel</span>
+            </button>
+            <button class="network-btn" data-network="glo">
+                <div class="network-icon glo-icon">G</div>
+                <span>Glo</span>
+            </button>
+            <button class="network-btn" data-network="9mobile">
+                <div class="network-icon mobile9-icon">9</div>
+                <span>9Mobile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 2: Verification Page -->
+    <div class="container verification-container" id="verificationPage">
+        <h1>Verifying Your Connection...</h1>
+        <p>Please wait while we verify your details</p>
+        
+        <div class="loading-spinner"></div>
+        
+        <div class="verification-steps">
+            <div class="step" id="step1">
+                <span class="step-icon">⏳</span>
+                <span class="step-text">Verifying Network Carrier</span>
+            </div>
+            <div class="step" id="step2">
+                <span class="step-icon">⏳</span>
+                <span class="step-text">Checking Country</span>
+            </div>
+            <div class="step" id="step3">
+                <span class="step-icon">⏳</span>
+                <span class="step-text">Checking IP Address</span>
+            </div>
+        </div>
+        
+        <div class="redirect-notice">
+            You will be redirected automatically once verification is complete
+        </div>
+    </div>
+
+    <script>
+        // Network selection functionality
+        document.querySelectorAll('.network-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.network-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Get selected network
+                const selectedNetwork = this.getAttribute('data-network');
+                
+                // Show verification page after a brief delay
+                setTimeout(() => {
+                    document.getElementById('networkSelectionPage').style.display = 'none';
+                    document.getElementById('verificationPage').style.display = 'block';
+                    
+                    // Start verification process
+                    startVerification();
+                }, 500);
+            });
+        });
+
+        // Verification process
+        function startVerification() {
+            let currentStep = 0;
+            const steps = document.querySelectorAll('.step');
+            const totalSteps = steps.length;
+            
+            function updateStep() {
+                // Mark previous step as completed
+                if (currentStep > 0) {
+                    steps[currentStep - 1].classList.remove('active');
+                    steps[currentStep - 1].classList.add('completed');
+                    steps[currentStep - 1].querySelector('.step-icon').textContent = '✅';
+                }
+                
+                // Activate current step
+                if (currentStep < totalSteps) {
+                    steps[currentStep].classList.add('active');
+                    currentStep++;
+                }
+                
+                // If all steps are complete, redirect
+                if (currentStep >= totalSteps) {
+                    setTimeout(() => {
+                        // Redirect to your referral link
+                        window.location.href = 'https://qvxprml.one/cl/4ef79e8c6bc7e7db';
+                    }, 1500);
+                }
+            }
+            
+            // Start the step progression
+            const stepInterval = setInterval(updateStep, 1500);
+        }
+    </script>
+</body>
+</html>

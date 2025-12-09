@@ -1,0 +1,90 @@
+
+.main{
+  display: flex;
+  height: 100vw;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+    background-color: rgb(0, 0, 0);
+}
+.container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.profile1 {
+  width: 120px;
+  height: 120px;
+  margin-left: 30%;
+  border-radius: 50%;
+  margin-bottom: 0px;
+  transition: transform 0.3s ease;
+}
+
+.spin1 {
+  animation: spin1 .1s linear infinite;
+}
+
+@keyframes spin1 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.button1{
+   
+    border-radius: 10px;
+    width: 100px;
+    border: 1.5px solid rgb(245, 147, 147);
+    box-shadow: 1px 2px 7px teal;
+    color: coral;
+    margin-left: 40px;
+   
+
+}
+
+.profile2 {
+  width: 120px;
+  height: 120px;
+  margin-left: 30%;
+  border-radius: 50%;
+  transition: transform 0.1s ease;
+}
+
+.turns{
+    animation: turns .9s linear infinite;
+}
+
+@keyframes turns {
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360%);
+    }
+}
+
+.button2{
+   
+    border-radius: 10px;
+    width: 100px;
+    border: 1.5px solid rgb(245, 147, 147);
+    box-shadow: 1px 2px 7px lightcoral;
+    color: teal;
+    margin-left: 40px;
+    
+
+}
+
+
+
+
+
+
